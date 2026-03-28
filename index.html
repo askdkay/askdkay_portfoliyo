@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dkay. — Full Stack Developer</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Inter', 'sans-serif'] },
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; }
+
+  /* ── Reveal on scroll ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.show { opacity: 1; transform: translateY(0); }
+  .reveal.d1 { transition-delay: 0.1s; }
+  .reveal.d2 { transition-delay: 0.2s; }
+  .reveal.d3 { transition-delay: 0.3s; }
+  .reveal.d4 { transition-delay: 0.4s; }
+
+  /* ── Hero entry ── */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px);} to {opacity:1; transform:translateY(0);} }
+  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+  .hero-left  { animation: fadeUp 0.7s ease both; }
+  .hero-right { animation: fadeIn 0.9s 0.25s ease both; }
+
+  /* ── Profile ring spin ── */
+  @keyframes ringRotate { to { transform: rotate(360deg); } }
+  .spin-ring { animation: ringRotate 7s linear infinite; }
+
+  /* ── Nav active / scroll ── */
+  .nav-scrolled { box-shadow: 0 1px 16px rgba(0,0,0,0.07); }
+
+  /* ── Experience tabs ── */
+  .exp-tab {
+    border-left: 2px solid #e5e7eb;
+    padding-left: 14px;
+    color: #9ca3af;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color .2s, border-color .2s;
+  }
+  .exp-tab:hover { color: #374151; border-left-color: #d1d5db; }
+  .exp-tab.active { border-left: 2px solid #7c3aed; color: #7c3aed; font-weight: 700; }
+  .exp-panel { display: none; }
+  .exp-panel.active { display: block; }
+
+  /* ── Skill item hover ── */
+  .skill-item { transition: color .2s, transform .2s; cursor: default; }
+  .skill-item:hover { color: #7c3aed; transform: translateX(4px); }
+
+  /* ── Project card hover ── */
+  .proj-card { transition: transform .3s ease, box-shadow .3s ease; }
+  .proj-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(124,58,237,.1); }
+
+  /* ── Buttons ── */
+  .btn-dark  { transition: background .2s, transform .2s; }
+  .btn-dark:hover  { background: #7c3aed; transform: translateY(-2px); }
+  .btn-light { transition: background .2s, color .2s, border-color .2s, transform .2s; }
+  .btn-light:hover { background: #f3f4f6; transform: translateY(-2px); }
+  .btn-purple { transition: background .2s, transform .2s, box-shadow .2s; }
+  .btn-purple:hover { background: #6d28d9; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(124,58,237,.35); }
+
+  /* ── Tag toggle ── */
+  .svc-tag { transition: all .2s; cursor: pointer; }
+  .svc-tag.on { border-color: #7c3aed; color: #7c3aed; background: #f5f3ff; }
+</style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+
+<!-- ╔══════════════════════════ NAV ══════════════════════════╗ -->
+<nav id="navbar" class="fixed top-0 inset-x-0 z-50 bg-white transition-all duration-300">
+  <div class="max-w-5xl mx-auto px-6 py-5 flex items-center justify-between">
+
+    <a href="#home" class="text-lg font-black tracking-tight">
+      dkay<span class="text-[#7c3aed]">.</span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#home"       class="nav-link text-sm font-semibold text-[#7c3aed]">Home</a>
+      <a href="#about"      class="nav-link text-sm font-semibold text-gray-400 hover:text-gray-900 transition-colors">About</a>
+      <a href="#experience" class="nav-link text-sm font-semibold text-gray-400 hover:text-gray-900 transition-colors">Experience</a>
+      <a href="#projects"   class="nav-link text-sm font-semibold text-gray-400 hover:text-gray-900 transition-colors">Projects</a>
+      <a href="#skills"     class="nav-link text-sm font-semibold text-gray-400 hover:text-gray-900 transition-colors">Skills</a>
+    </div>
+
+    <a href="#contact"
+       class="w-9 h-9 bg-gray-900 rounded-full flex items-center justify-center hover:bg-[#7c3aed] transition-colors">
+      <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+      </svg>
+    </a>
+
+  </div>
+</nav>
+<!-- ╚═════════════════════════════════════════════════════════╝ -->
+
+
+<!-- ╔══════════════════════════ HERO ══════════════════════════╗ -->
+<section id="home" class="min-h-screen flex items-center">
+  <div class="max-w-5xl mx-auto px-6 w-full pt-28 pb-16">
+
+    <div class="flex flex-col md:flex-row items-center justify-between gap-14">
+
+      <!-- Left -->
+      <div class="flex-1 hero-left">
+        <p class="text-gray-400 text-base font-medium mb-3">Hey, I'm dkay 👋</p>
+
+        <h1 class="text-6xl md:text-7xl font-black leading-[1.05] mb-5">
+          <span class="text-[#7c3aed]">Full</span>Stack<br>Developer
+        </h1>
+
+        <p class="text-gray-400 text-lg leading-relaxed mb-8 max-w-md">
+          I build fast, scalable web apps — pixel-perfect frontends and rock-solid backends.
+          Let's turn your idea into a real product.
+        </p>
+
+        <div class="flex items-center gap-3">
+          <a href="#contact"
+             class="btn-dark px-6 py-3 bg-gray-900 text-white text-sm font-bold rounded-lg">
+            Get In Touch
+          </a>
+          <a href="#projects"
+             class="btn-light px-6 py-3 border border-gray-200 text-gray-700 text-sm font-bold rounded-lg">
+            Browse Projects
+          </a>
+        </div>
+      </div>
+
+      <!-- Right — avatar -->
+      <div class="flex-shrink-0 hero-right">
+        <div class="relative w-60 h-60">
+
+          <!-- Spinning gradient ring -->
+          <div class="spin-ring absolute inset-0 rounded-full"
+               style="background: conic-gradient(from 0deg, #7c3aed, #c4b5fd, #7c3aed); padding: 3px;">
+            <div class="w-full h-full rounded-full bg-white">
+            
+            </div>
+          </div>
+
+          <!-- Avatar area -->
+          <div class="absolute inset-[6px] rounded-full bg-gray-50 flex flex-col items-center justify-center">
+            <span class="text-5xl font-black text-[#7c3aed] leading-none">dk</span>
+            <span class="text-xs text-gray-300 tracking-widest uppercase mt-1">dkay</span>
+          </div>
+
+          <!-- Status badge -->
+          <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-white border border-gray-100 rounded-full px-3 py-1
+                      flex items-center gap-2 shadow-md whitespace-nowrap">
+            <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+            <span class="text-xs font-semibold text-gray-600">Open to work</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- end flex -->
+
+    <!-- Stats strip -->
+    <div class="grid grid-cols-3 gap-6 mt-20 pt-10 border-t border-gray-100 reveal">
+      <div>
+        <p class="text-3xl font-black">50<span class="text-[#7c3aed]">+</span></p>
+        <p class="text-sm text-gray-400 mt-1">Projects Shipped</p>
+      </div>
+      <div>
+        <p class="text-3xl font-black">5<span class="text-[#7c3aed]">+</span></p>
+        <p class="text-sm text-gray-400 mt-1">Years Experience</p>
+      </div>
+      <div>
+        <p class="text-3xl font-black">30<span class="text-[#7c3aed]">+</span></p>
+        <p class="text-sm text-gray-400 mt-1">Happy Clients</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- ╚═════════════════════════════════════════════════════════╝ -->
+
+
+<!-- ╔══════════════════════════ ABOUT ══════════════════════════╗ -->
+<section id="about" class="py-24 bg-gray-50">
+  <div class="max-w-5xl mx-auto px-6">
+
+    <h2 class="text-4xl font-black mb-1 reveal">About<span class="text-[#7c3aed]">.</span></h2>
+    <div class="w-10 h-1 bg-[#7c3aed] mb-10 reveal d1"></div>
+
+    <div class="grid md:grid-cols-2 gap-12 items-start">
+      <div class="reveal">
+        <p class="text-gray-500 leading-relaxed mb-4">
+          I'm <strong class="text-gray-900">dkay</strong> — a passionate Full Stack Developer who loves
+          turning ideas into fast, beautiful, working products.
+        </p>
+        <p class="text-gray-500 leading-relaxed mb-4">
+          I cover the full spectrum — from crafting clean React interfaces to building
+          Node.js APIs and deploying on AWS and Vercel.
+        </p>
+        <p class="text-gray-500 leading-relaxed">
+          When I'm not coding, I contribute to open source, explore new frameworks, and
+          help junior devs grow their skills.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 reveal d2">
+        <div class="bg-white rounded-xl p-5 border border-gray-100">
+          <div class="text-2xl mb-2">⚡</div>
+          <p class="font-bold text-sm mb-1">Fast Delivery</p>
+          <p class="text-xs text-gray-400 leading-relaxed">Ship products quickly without cutting corners</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 border border-gray-100">
+          <div class="text-2xl mb-2">🎯</div>
+          <p class="font-bold text-sm mb-1">Clean Code</p>
+          <p class="text-xs text-gray-400 leading-relaxed">Readable, maintainable, scalable codebases</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 border border-gray-100">
+          <div class="text-2xl mb-2">💡</div>
+          <p class="font-bold text-sm mb-1">Problem Solver</p>
+          <p class="text-xs text-gray-400 leading-relaxed">Creative solutions to complex challenges</p>
+        </div>
+        <div class="bg-[#7c3aed] rounded-xl p-5">
+          <div class="text-2xl mb-2">🚀</div>
+          <p class="font-bold text-sm text-white mb-1">Full Stack</p>
+          <p class="text-xs text-purple-200 leading-relaxed">Frontend to backend — I do it all</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- ╚═════════════════════════════════════════════════════════╝ -->
+
+
+<!-- ╔════════════════════════ EXPERIENCE ════════════════════════╗ -->
+<section id="experience" class="py-24 bg-white">
+  <div class="max-w-5xl mx-auto px-6">
+
+    <h2 class="text-4xl font-black mb-1 reveal">Experience<span class="text-[#7c3aed]">.</span></h2>
+    <div class="w-10 h-1 bg-[#7c3aed] mb-12 reveal d1"></div>
+
+    <div class="flex gap-16 reveal">
+
+      <!-- Tab list -->
+      <div class="flex flex-col gap-6 min-w-[150px]">
+        <div class="exp-tab active" onclick="switchTab(this,'tab1')">Startup Inc</div>
+        <div class="exp-tab"       onclick="switchTab(this,'tab2')">Product Agency</div>
+        <div class="exp-tab"       onclick="switchTab(this,'tab3')">Digital Agency</div>
+        <div class="exp-tab"       onclick="switchTab(this,'tab4')">Freelance</div>
+      </div>
+
+      <!-- Panels -->
+      <div class="flex-1">
+
+        <div id="tab1" class="exp-panel active">
+          <h3 class="text-xl font-bold mb-1">
+            Senior Full Stack Developer
+            <span class="text-[#7c3aed]">@ Startup Inc</span>
+          </h3>
+          <p class="text-sm text-gray-400 mb-7">Jan 2022 — Present</p>
+          <ul class="space-y-4">
+            <li class="flex gap-3 text-gray-500 text-sm leading-relaxed">
+              <svg class="w-5 h-5 text-[#7c3aed] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Built 10+ full-stack features in React & Node.js, boosting user retention by 40%
+            </li>
+            <li class="flex gap-3 text-gray-500 text-sm leading-relaxed">
+              <svg class="w-5 h-5 text-[#7c3aed] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Architected a REST API serving 100k+ monthly requests with 99.9% uptime
+            </li>
+            <li class="flex gap-3 text-gray-500 text-sm leading-relaxed">
+              <svg class="w-5 h-5 text-[#7c3aed] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Led a 3-person dev team with code reviews and architectural planning sessions
+            </li>
+          </ul>
+        </div>
+
+        <div id="tab2" class="exp-panel">
+          <h3 class="text-xl font-bold mb-1">
+            Full Stack Developer
+            <span class="text-[#7c3aed]">@ Product Agency</span>
+          </h3>
+          <p class="text-sm text-gray-400 mb-7">Mar 2020 — Dec 2021</p>
+          <ul class="space-y-4">
+            <li class="flex gap-3 text-gray-500 text-sm leading-relaxed">
+              <svg class="w-5 h-5 text-[#7c3aed] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Delivered 15+ client projects on time using React, Next.js, and Node.js
+            </li>
+            <li class="flex gap-3 text-gray-500 text-sm leading-relaxed">
+              <svg class="w-5 h-5 text-[#7c3aed] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Designed MongoDB & PostgreSQL schemas and cut slow query times by 70%
+            </li>
+            <li class="flex gap-3 text-gray-500 text-sm leading-relaxed">
+              <svg class="w-5 h-5 text-[#7c3aed] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Integrated Stripe, Twilio, and SendGrid APIs into production applications
+            </li>
+          </ul>
+        </div>
+
+        <div id="tab3" class="exp-panel">
+          <h3 class="text-xl font-bold mb-1">
+            Frontend Developer
+            <span class="text-[#7c3aed]">@ Digital Agency</span>
+          </h3>
+          <p class="text-sm text-gray-400 mb-7">Jun 2019 — Feb 2020</p>
+          <ul class="space-y-4">
+            <li class="flex gap-3 text-gray-500 text-sm leading-relaxed">
+              <svg class="w-5 h-5 text-[#7c3aed] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Built pixel-perfect responsive UIs for 8 client brands
+            </li>
+            <li class="flex gap-3 text-gray-500 text-sm leading-relaxed">
+              <svg class="w-5 h-5 text-[#7c3aed] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Migrated legacy jQuery codebases to modern React applications
+            </li>
+            <li class="flex gap-3 text-gray-500 text-sm leading-relaxed">
+              <svg class="w-5 h-5 text-[#7c3aed] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Improved Lighthouse scores from ~60 to 95+ across all client sites
+            </li>
+          </ul>
+        </div>
+
+        <div id="tab4" class="exp-panel">
+          <h3 class="text-xl font-bold mb-1">
+            Junior Web Developer
+            <span class="text-[#7c3aed]">@ Freelance</span>
+          </h3>
+          <p class="text-sm text-gray-400 mb-7">2018 — 2019</p>
+          <ul class="space-y-4">
+            <li class="flex gap-3 text-gray-500 text-sm leading-relaxed">
+              <svg class="w-5 h-5 text-[#7c3aed] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Built custom HTML/CSS and WordPress websites for local businesses
+            </li>
+            <li class="flex gap-3 text-gray-500 text-sm leading-relaxed">
+              <svg class="w-5 h-5 text-[#7c3aed] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Self-taught React and Node.js through real client projects
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div><!-- end flex -->
+  </div>
+</section>
+<!-- ╚═════════════════════════════════════════════════════════╝ -->
+
+
+<!-- ╔═══════════════════════ PROJECTS ════════════════════════╗ -->
+<section id="projects" class="py-24 bg-gray-50">
+  <div class="max-w-5xl mx-auto px-6">
+
+    <h2 class="text-4xl font-black mb-1 reveal">Projects<span class="text-[#7c3aed]">.</span></h2>
+    <div class="w-10 h-1 bg-[#7c3aed] mb-12 reveal d1"></div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+
+      <!-- Card 1 -->
+      <div class="proj-card bg-white rounded-2xl border border-gray-100 overflow-hidden reveal">
+        <div class="h-44 bg-gradient-to-br from-violet-50 to-purple-100 flex items-center justify-center text-6xl">
+          🛒
+        </div>
+        <div class="p-6">
+          <div class="flex gap-2 mb-3">
+            <span class="text-xs font-semibold text-[#7c3aed] bg-purple-50 px-2 py-1 rounded-full">Full Stack</span>
+            <span class="text-xs font-semibold text-gray-400 bg-gray-50 px-2 py-1 rounded-full">E-Commerce</span>
+          </div>
+          <h3 class="font-bold text-lg mb-2">E-Commerce Platform</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-4">
+            Real-time inventory, Stripe payments, and admin dashboard. Built for 10k+ concurrent users.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-xs text-gray-500 bg-gray-50 border border-gray-100 px-2 py-1 rounded">Next.js</span>
+            <span class="text-xs text-gray-500 bg-gray-50 border border-gray-100 px-2 py-1 rounded">Node.js</span>
+            <span class="text-xs text-gray-500 bg-gray-50 border border-gray-100 px-2 py-1 rounded">MongoDB</span>
+            <span class="text-xs text-gray-500 bg-gray-50 border border-gray-100 px-2 py-1 rounded">Stripe</span>
+          </div>
+          <a href="#" class="text-sm font-bold text-[#7c3aed] hover:underline">View Project →</a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="proj-card bg-white rounded-2xl border border-gray-100 overflow-hidden reveal d1">
+        <div class="h-44 bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center text-6xl">
+          📊
+        </div>
+        <div class="p-6">
+          <div class="flex gap-2 mb-3">
+            <span class="text-xs font-semibold text-[#7c3aed] bg-purple-50 px-2 py-1 rounded-full">SaaS</span>
+            <span class="text-xs font-semibold text-gray-400 bg-gray-50 px-2 py-1 rounded-full">Dashboard</span>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Analytics SaaS Dashboard</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-4">
+            Multi-tenant analytics platform with live charts, custom reports, and team roles.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-xs text-gray-500 bg-gray-50 border border-gray-100 px-2 py-1 rounded">React</span>
+            <span class="text-xs text-gray-500 bg-gray-50 border border-gray-100 px-2 py-1 rounded">Express</span>
+            <span class="text-xs text-gray-500 bg-gray-50 border border-gray-100 px-2 py-1 rounded">PostgreSQL</span>
+            <span class="text-xs text-gray-500 bg-gray-50 border border-gray-100 px-2 py-1 rounded">Chart.js</span>
+          </div>
+          <a href="#" class="text-sm font-bold text-[#7c3aed] hover:underline">View Project →</a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="proj-card bg-white rounded-2xl border border-gray-100 overflow-hidden reveal d2">
+        <div class="h-44 bg-gradient-to-br from-pink-50 to-rose-100 flex items-center justify-center text-6xl">
+          💬
+        </div>
+        <div class="p-6">
+          <div class="flex gap-2 mb-3">
+            <span class="text-xs font-semibold text-[#7c3aed] bg-purple-50 px-2 py-1 rounded-full">Real-Time</span>
+            <span class="text-xs font-semibold text-gray-400 bg-gray-50 px-2 py-1 rounded-full">Chat App</span>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Real-Time Collaboration Tool</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-4">
+            Slack-like messaging with file sharing, threads, and WebSocket-powered instant delivery.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-xs text-gray-500 bg-gray-50 border border-gray-100 px-2 py-1 rounded">React</span>
+            <span class="text-xs text-gray-500 bg-gray-50 border border-gray-100 px-2 py-1 rounded">Socket.io</span>
+            <span class="text-xs text-gray-500 bg-gray-50 border border-gray-100 px-2 py-1 rounded">Node.js</span>
+            <span class="text-xs text-gray-500 bg-gray-50 border border-gray-100 px-2 py-1 rounded">Redis</span>
+          </div>
+          <a href="#" class="text-sm font-bold text-[#7c3aed] hover:underline">View Project →</a>
+        </div>
+      </div>
+
+      <!-- Card 4 — purple -->
+      <div class="proj-card bg-[#7c3aed] rounded-2xl overflow-hidden reveal d3">
+        <div class="h-44 bg-black/10 flex items-center justify-center text-6xl">🤖</div>
+        <div class="p-6">
+          <div class="flex gap-2 mb-3">
+            <span class="text-xs font-semibold text-white bg-white/20 px-2 py-1 rounded-full">AI</span>
+            <span class="text-xs font-semibold text-purple-200 bg-white/10 px-2 py-1 rounded-full">Web App</span>
+          </div>
+          <h3 class="font-bold text-lg text-white mb-2">AI Content Generator</h3>
+          <p class="text-purple-200 text-sm leading-relaxed mb-4">
+            GPT-powered web app for automated content creation with custom prompts and team templates.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-xs text-purple-200 bg-white/10 border border-white/10 px-2 py-1 rounded">Next.js</span>
+            <span class="text-xs text-purple-200 bg-white/10 border border-white/10 px-2 py-1 rounded">OpenAI API</span>
+            <span class="text-xs text-purple-200 bg-white/10 border border-white/10 px-2 py-1 rounded">Prisma</span>
+          </div>
+          <a href="#" class="text-sm font-bold text-white hover:underline">View Project →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- ╚═════════════════════════════════════════════════════════╝ -->
+
+
+<!-- ╔═══════════════════════ SKILLS ══════════════════════════╗ -->
+<section id="skills" class="py-24 bg-white">
+  <div class="max-w-5xl mx-auto px-6">
+
+    <h2 class="text-4xl font-black mb-1 reveal">Skills<span class="text-[#7c3aed]">.</span></h2>
+    <div class="w-10 h-1 bg-[#7c3aed] mb-12 reveal d1"></div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-10 reveal">
+
+      <div>
+        <p class="font-bold text-sm uppercase tracking-wider text-gray-900 mb-5">Frontend</p>
+        <ul class="space-y-2.5">
+          <li class="skill-item text-gray-400 text-sm">React.js</li>
+          <li class="skill-item text-gray-400 text-sm">Next.js</li>
+          <li class="skill-item text-gray-400 text-sm">TypeScript</li>
+          <li class="skill-item text-gray-400 text-sm">Tailwind CSS</li>
+          <li class="skill-item text-gray-400 text-sm">Framer Motion</li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="font-bold text-sm uppercase tracking-wider text-gray-900 mb-5">Backend</p>
+        <ul class="space-y-2.5">
+          <li class="skill-item text-gray-400 text-sm">Node.js</li>
+          <li class="skill-item text-gray-400 text-sm">Express.js</li>
+          <li class="skill-item text-gray-400 text-sm">GraphQL</li>
+          <li class="skill-item text-gray-400 text-sm">REST APIs</li>
+          <li class="skill-item text-gray-400 text-sm">Socket.io</li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="font-bold text-sm uppercase tracking-wider text-gray-900 mb-5">Database</p>
+        <ul class="space-y-2.5">
+          <li class="skill-item text-gray-400 text-sm">MongoDB</li>
+          <li class="skill-item text-gray-400 text-sm">PostgreSQL</li>
+          <li class="skill-item text-gray-400 text-sm">Redis</li>
+          <li class="skill-item text-gray-400 text-sm">Prisma ORM</li>
+          <li class="skill-item text-gray-400 text-sm">Firebase</li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="font-bold text-sm uppercase tracking-wider text-gray-900 mb-5">DevOps</p>
+        <ul class="space-y-2.5">
+          <li class="skill-item text-gray-400 text-sm">Docker</li>
+          <li class="skill-item text-gray-400 text-sm">AWS / Vercel</li>
+          <li class="skill-item text-gray-400 text-sm">Git & GitHub</li>
+          <li class="skill-item text-gray-400 text-sm">CI/CD Pipelines</li>
+          <li class="skill-item text-gray-400 text-sm">Linux</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- ╚═════════════════════════════════════════════════════════╝ -->
+
+
+<!-- ╔═══════════════════════ CONTACT ══════════════════════════╗ -->
+<section id="contact" class="py-24 bg-gray-50">
+  <div class="max-w-5xl mx-auto px-6">
+
+    <h2 class="text-4xl font-black mb-1 reveal">Contact<span class="text-[#7c3aed]">.</span></h2>
+    <div class="w-10 h-1 bg-[#7c3aed] mb-12 reveal d1"></div>
+
+    <div class="grid md:grid-cols-2 gap-16">
+
+      <!-- Left -->
+      <div class="reveal">
+        <p class="text-2xl font-bold mb-3">Have an idea?<br>Let's build it together.</p>
+        <p class="text-gray-400 leading-relaxed mb-8 text-sm">
+          I'm always open to new projects and collaborations. Reach out and let's talk.
+        </p>
+
+        <div class="space-y-4">
+          <a href="mailto:dkay@email.com" class="flex items-center gap-4 group">
+            <div class="w-10 h-10 rounded-full bg-white border border-gray-100 flex items-center justify-center
+                        group-hover:bg-[#7c3aed] transition-colors">
+              <svg class="w-4 h-4 text-gray-300 group-hover:text-white transition-colors"
+                   fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <span class="text-sm text-gray-400 group-hover:text-[#7c3aed] transition-colors font-medium">
+              dkay@email.com
+            </span>
+          </a>
+
+          <a href="https://github.com" class="flex items-center gap-4 group">
+            <div class="w-10 h-10 rounded-full bg-white border border-gray-100 flex items-center justify-center
+                        group-hover:bg-[#7c3aed] transition-colors">
+              <svg class="w-4 h-4 text-gray-300 group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57
+                  0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695
+                  -.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99
+                  .105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225
+                  -.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405
+                  c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225
+                  0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3
+                  0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+            </div>
+            <span class="text-sm text-gray-400 group-hover:text-[#7c3aed] transition-colors font-medium">
+              github.com/dkay
+            </span>
+          </a>
+
+          <a href="https://linkedin.com" class="flex items-center gap-4 group">
+            <div class="w-10 h-10 rounded-full bg-white border border-gray-100 flex items-center justify-center
+                        group-hover:bg-[#7c3aed] transition-colors">
+              <svg class="w-4 h-4 text-gray-300 group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136
+                  2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37
+                  4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782
+                  13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24
+                  1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </div>
+            <span class="text-sm text-gray-400 group-hover:text-[#7c3aed] transition-colors font-medium">
+              linkedin.com/in/dkay
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right — form -->
+      <div class="reveal d2 space-y-4">
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Name</label>
+            <input type="text" placeholder="Your name"
+              class="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-sm text-gray-900
+                     placeholder-gray-300 focus:outline-none focus:border-[#7c3aed] focus:ring-2
+                     focus:ring-purple-100 transition-all">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Email</label>
+            <input type="email" placeholder="you@email.com"
+              class="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-sm text-gray-900
+                     placeholder-gray-300 focus:outline-none focus:border-[#7c3aed] focus:ring-2
+                     focus:ring-purple-100 transition-all">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">What's your goal?</label>
+          <div class="flex flex-wrap gap-2" id="svcTags">
+            <span class="svc-tag on border border-[#7c3aed] text-[#7c3aed] bg-purple-50
+                         text-xs font-semibold px-3 py-1.5 rounded-full">Web App</span>
+            <span class="svc-tag border border-gray-200 text-gray-400 text-xs font-semibold px-3 py-1.5 rounded-full">API Dev</span>
+            <span class="svc-tag border border-gray-200 text-gray-400 text-xs font-semibold px-3 py-1.5 rounded-full">SaaS</span>
+            <span class="svc-tag border border-gray-200 text-gray-400 text-xs font-semibold px-3 py-1.5 rounded-full">Consulting</span>
+            <span class="svc-tag border border-gray-200 text-gray-400 text-xs font-semibold px-3 py-1.5 rounded-full">Other</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Message</label>
+          <textarea rows="4" placeholder="Tell me about your project..."
+            class="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-sm text-gray-900
+                   placeholder-gray-300 focus:outline-none focus:border-[#7c3aed] focus:ring-2
+                   focus:ring-purple-100 transition-all resize-none"></textarea>
+        </div>
+
+        <button id="sendBtn" onclick="sendMsg()"
+          class="btn-purple w-full py-3 bg-[#7c3aed] text-white text-sm font-bold rounded-lg">
+          Send Message →
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- ╚═════════════════════════════════════════════════════════╝ -->
+
+
+<!-- ╔═══════════════════════ FOOTER ══════════════════════════╗ -->
+<footer class="border-t border-gray-100 py-8">
+  <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+    <span class="text-lg font-black">dkay<span class="text-[#7c3aed]">.</span></span>
+    <div class="flex gap-6">
+      <a href="https://github.com"   class="text-sm text-gray-400 hover:text-gray-900 transition-colors font-medium">GitHub</a>
+      <a href="https://linkedin.com" class="text-sm text-gray-400 hover:text-gray-900 transition-colors font-medium">LinkedIn</a>
+      <a href="https://twitter.com"  class="text-sm text-gray-400 hover:text-gray-900 transition-colors font-medium">Twitter</a>
+    </div>
+    <span class="text-xs text-gray-300">© 2024 dkay. All rights reserved.</span>
+  </div>
+</footer>
+<!-- ╚═════════════════════════════════════════════════════════╝ -->
+
+
+<script>
+/* ── Scroll reveal ── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ── Nav shadow on scroll ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('nav-scrolled', window.scrollY > 20);
+});
+
+/* ── Experience tabs ── */
+function switchTab(clickedTab, panelId) {
+  document.querySelectorAll('.exp-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.exp-panel').forEach(p => p.classList.remove('active'));
+  clickedTab.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+/* ── Service tags toggle ── */
+document.querySelectorAll('.svc-tag').forEach(tag => {
+  tag.addEventListener('click', () => {
+    tag.classList.toggle('on');
+    if (tag.classList.contains('on')) {
+      tag.classList.add('border-[#7c3aed]', 'text-[#7c3aed]', 'bg-purple-50');
+      tag.classList.remove('border-gray-200', 'text-gray-400');
+    } else {
+      tag.classList.remove('border-[#7c3aed]', 'text-[#7c3aed]', 'bg-purple-50');
+      tag.classList.add('border-gray-200', 'text-gray-400');
+    }
+  });
+});
+
+/* ── Send button ── */
+function sendMsg() {
+  const btn = document.getElementById('sendBtn');
+  btn.textContent = '✓ Message Sent!';
+  btn.style.background = '#059669';
+  setTimeout(() => {
+    btn.textContent = 'Send Message →';
+    btn.style.background = '';
+  }, 3000);
+}
+
+/* ── Active nav link highlight ── */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('a.nav-link');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  navLinks.forEach(a => {
+    const match = a.getAttribute('href') === '#' + cur;
+    a.classList.toggle('text-[#7c3aed]', match);
+    a.classList.toggle('text-gray-400', !match);
+    a.classList.toggle('font-semibold', true);
+  });
+});
+</script>
+
+</body>
+</html>
